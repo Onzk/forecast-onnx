@@ -1,9 +1,0 @@
-name: essai
-on:
-  push:
-    tags: ["essai-*"]
-jobs:
-  essai:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "les workflows tournent"

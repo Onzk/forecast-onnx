@@ -1,0 +1,16 @@
+{
+ "series": 200,
+ "ecart_absolu_max": 0.0008544921875,
+ "ecart_relatif_max": 2.0248615617726072e-06,
+ "ecart_relatif_median": 2.528052908834421e-07,
+ "ms_par_serie_onnx": 2.4575585750039863,
+ "ms_par_serie_torch": 983.9297518100113,
+ "noeuds_repares": 0,
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "modele": "ibm-granite/granite-timeseries-ttm-r2",
+ "famille": "ttm-r2",
+ "longueur": 512,
+ "horizon": 96,
+ "seuil": 0.0001
+}

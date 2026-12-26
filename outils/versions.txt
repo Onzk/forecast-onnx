@@ -1,0 +1,13 @@
+# Versions utilisées pour les exports de la version 1 (26 décembre 2026)
+torch==2.16.0
+onnx==1.24.0
+onnxruntime==1.32.0
+onnxscript==0.7.2
+numpy==2.5.5
+safetensors==0.8.0
+transformers==5.27.1
+chronos-forecasting==3.0.0
+timesfm==3.0.2
+granite-tsfm==0.3.12
+toto-2==2.0.0
+tfc-t0==0.6.1
