@@ -1,0 +1,17 @@
+{
+ "series": 200,
+ "ecart_absolu_max": 0.0006103515625,
+ "ecart_relatif_max": 1.6734546947469885e-06,
+ "ecart_relatif_median": 1.9593869599923537e-07,
+ "ms_par_serie_onnx": 127.81757290002133,
+ "ms_par_serie_torch": 1894.308584590001,
+ "where_repares": 0,
+ "ecart_cummax": 0.0,
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "modele": "amazon/chronos-bolt-small",
+ "famille": "bolt",
+ "longueur": 2048,
+ "horizon": 64,
+ "seuil": 0.0001
+}

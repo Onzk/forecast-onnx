@@ -1,0 +1,10 @@
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+chronos-2 : conversion au format ONNX, non officielle, du modèle amazon/chronos-2 (Amazon),
+publié sous licence Apache 2.0 : https://huggingface.co/amazon/chronos-2
+Commit d'origine : 915ec4364a8c2ad819c5cbfaf17fb092943969b0 ; poids model.safetensors, SHA-256 ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42.
+
+Modifications (licence Apache 2.0, section 4 b) : Exporte le cœur du modèle, une série par ligne, sans covariables ni groupes ; contexte fixe ; un patch de sortie de 16 pas. Les quantiles sont rendus croissants par un maximum sous masque triangulaire, identique au bit près à cummax. Aucun poids n'a été réentraîné ni
+modifié en valeur. Écart relatif maximal mesuré avec le modèle PyTorch d'origine : 3.5e-06 sur 200 séries.
+
+Amazon n'a ni produit, ni vérifié, ni approuvé cette conversion.

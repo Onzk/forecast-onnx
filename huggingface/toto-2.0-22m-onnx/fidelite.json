@@ -1,0 +1,16 @@
+{
+ "series": 200,
+ "ecart_absolu_max": 0.00225830078125,
+ "ecart_relatif_max": 2.1436542827444665e-05,
+ "ecart_relatif_median": 7.113513829221401e-07,
+ "ms_par_serie_onnx": 48.05564592001474,
+ "ms_par_serie_torch": 1238.6062893250028,
+ "noeuds_repares": 20,
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "modele": "Datadog/Toto-2.0-22m",
+ "famille": "toto2",
+ "longueur": 1024,
+ "horizon": 96,
+ "seuil": 0.0001
+}

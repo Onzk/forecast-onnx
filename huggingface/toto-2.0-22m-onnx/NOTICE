@@ -1,0 +1,8 @@
+toto-2.0-22m : conversion au format ONNX, non officielle, du modèle Datadog/Toto-2.0-22m (Datadog),
+publié sous licence Apache 2.0 : https://huggingface.co/Datadog/Toto-2.0-22m
+Commit d'origine : 685e4ae3e2be8d8998025e53dd98e7fdcb296a89 ; poids model.safetensors, SHA-256 9cd503d82df3aa71747862688f47a31c1d0a4b80f898df6e046189016eaa21dd.
+
+Modifications (licence Apache 2.0, section 4 b) : Exporte Toto2Model.forecast pour une série par ligne (un canal), horizon de 96 pas décodé en un seul bloc, sans cache ni retour de la médiane. Les indices int32 de certains nœuds GatherND et ScatterND sont convertis en int64 (même résultat). Aucun poids n'a été réentraîné ni
+modifié en valeur. Écart relatif maximal mesuré avec le modèle PyTorch d'origine : 2.1e-05 sur 200 séries.
+
+Datadog n'a ni produit, ni vérifié, ni approuvé cette conversion.

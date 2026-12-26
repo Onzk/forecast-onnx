@@ -1,0 +1,16 @@
+{
+ "series": 200,
+ "ecart_absolu_max": 0.000732421875,
+ "ecart_relatif_max": 3.9005236452993815e-06,
+ "ecart_relatif_median": 5.255056398850966e-07,
+ "ms_par_serie_onnx": 88.15968024501444,
+ "ms_par_serie_torch": 193.16335894999156,
+ "noeuds_repares": 0,
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "modele": "theforecastingcompany/t0-gamma",
+ "famille": "t0",
+ "longueur": 1024,
+ "horizon": 64,
+ "seuil": 0.0001
+}

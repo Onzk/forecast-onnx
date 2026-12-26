@@ -1,0 +1,17 @@
+{
+ "series": 200,
+ "ecart_absolu_max": 0.002197265625,
+ "ecart_relatif_max": 2.5852703955410943e-06,
+ "ecart_relatif_median": 5.577891077585351e-07,
+ "ms_par_serie_onnx": 23.06584639500329,
+ "ms_par_serie_torch": 123.66667299499001,
+ "where_repares": 1,
+ "ecart_cummax": 0.0,
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "modele": "amazon/chronos-3-mini",
+ "famille": "chronos3",
+ "longueur": 1024,
+ "horizon": 16,
+ "seuil": 0.0001
+}

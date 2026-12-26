@@ -1,0 +1,8 @@
+granite-ttm-r2 : conversion au format ONNX, non officielle, du modèle ibm-granite/granite-timeseries-ttm-r2 (IBM),
+publié sous licence Apache 2.0 : https://huggingface.co/ibm-granite/granite-timeseries-ttm-r2
+Commit d'origine : d6a79570cac0f33d526601cd3a0fc7c80a8f9a2f ; poids model.safetensors, SHA-256 a706726a7eb01bbcb42994b7dcb3c06ea9557898dbae8d480eb04fe8ccb89710.
+
+Modifications (licence Apache 2.0, section 4 b) : Exporte le modèle complet (mise à l'échelle comprise) pour un canal ; contexte de 512 pas ; horizon de 96 pas. Le modèle ne gère pas les valeurs manquantes et ne donne qu'une prévision ponctuelle. Aucun poids n'a été réentraîné ni
+modifié en valeur. Écart relatif maximal mesuré avec le modèle PyTorch d'origine : 2.0e-06 sur 200 séries.
+
+IBM n'a ni produit, ni vérifié, ni approuvé cette conversion.

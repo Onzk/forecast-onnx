@@ -1,0 +1,16 @@
+{
+ "series": 200,
+ "ecart_absolu_max": 0.001953125,
+ "ecart_relatif_max": 5.888296657096222e-06,
+ "ecart_relatif_median": 5.765277322005744e-07,
+ "ms_par_serie_onnx": 282.0072026699961,
+ "ms_par_serie_torch": 5266.29563959,
+ "noeuds_repares": 0,
+ "onnxruntime": "1.32.0",
+ "torch": "2.16.0+cu132",
+ "modele": "google/timesfm-2.5-200m-pytorch",
+ "famille": "timesfm2.5",
+ "longueur": 1024,
+ "horizon": 128,
+ "seuil": 0.0001
+}
