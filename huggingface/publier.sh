@@ -2,7 +2,8 @@
 # Publie chaque modèle ONNX du catalogue dans son propre dépôt Hugging Face (un dépôt par modèle).
 #
 # Pour chaque modèle, le script :
-#   1. cherche le fichier .onnx dans DOSSIER (DOSSIER/<fichier>.onnx ou DOSSIER/<nom>/<fichier>.onnx) ;
+#   1. cherche le fichier .onnx dans DOSSIER (DOSSIER/<fichier>.onnx ou DOSSIER/<nom>/<fichier>.onnx) ; s'il est
+#      livré en morceaux (DOSSIER/<fichier>.onnx.part00, part01...), il le recolle d'abord ;
 #   2. vérifie son empreinte SHA-256 contre catalogue.json ; si elle diffère, le modèle n'est pas envoyé ;
 #   3. envoie le fichier .onnx, puis la fiche (README.md, LICENSE, NOTICE, fidelite.json, TRAINING_DATA.md),
 #      avec « hf upload », qui crée le dépôt s'il n'existe pas ;
@@ -65,6 +66,13 @@ while IFS=$'\t' read -r nom fichier attendu origine; do
   for essai in "$dossier/$fichier" "$dossier/$nom/$fichier"; do
     if [[ -f "$essai" ]]; then chemin="$essai"; break; fi
   done
+  if [[ -z "$chemin" ]] && compgen -G "$dossier/$fichier.part*" >/dev/null; then
+    # fichier livré en morceaux (fichier.onnx.part00, part01...) : on le recolle dans l'ordre
+    echo "Recollage des morceaux de $fichier..."
+    cat "$dossier/$fichier".part* > "$dossier/$fichier.recolle"
+    mv "$dossier/$fichier.recolle" "$dossier/$fichier"
+    chemin="$dossier/$fichier"
+  fi
   if [[ -z "$chemin" ]]; then
     echo "Fichier introuvable : $dossier/$fichier" >&2; echecs+=("$nom"); continue
   fi

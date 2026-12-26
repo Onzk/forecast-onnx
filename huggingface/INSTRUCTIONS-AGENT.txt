@@ -1,0 +1,95 @@
+INSTRUCTIONS POUR UN AGENT : PUBLIER LES 9 MODÈLES ONNX SUR HUGGING FACE
+========================================================================
+
+Tu aides Justin à publier, depuis son serveur Linux, les 9 modèles ONNX du dépôt forecast-onnx sur Hugging Face,
+un dépôt par modèle, sous le compte iba-technology. Suis ces étapes dans l'ordre. Arrête-toi et demande à Justin dès
+qu'une étape échoue d'une façon qui n'est pas décrite ici.
+
+RÈGLE ABSOLUE SUR LA CLÉ
+- La clé (jeton) Hugging Face est à Justin. C'est LUI qui la tape ou la colle dans le terminal, quand
+  « hf auth login » la demande.
+- Toi, tu ne la demandes jamais dans la conversation, tu ne la lis pas, tu ne l'écris dans aucun fichier, aucune
+  commande, aucun journal, et tu ne la gardes nulle part. N'utilise jamais l'option --token.
+
+1. RÉCUPÉRER LE DÉPÔT
+   git clone https://github.com/Onzk/forecast-onnx.git
+   cd forecast-onnx
+   (si le dossier existe déjà : cd forecast-onnx && git pull)
+
+2. TROUVER LES FICHIERS
+   Justin te dit dans quel dossier il a mis les fichiers reçus. Appelle-le DOSSIER dans la suite.
+   Il doit contenir :
+   - 7 fichiers entiers : chronos-3-tiny.onnx, chronos-3-mini.onnx, chronos-3-small.onnx, chronos-2.onnx,
+     chronos-bolt-small.onnx, granite-ttm-r2.onnx, toto-2.0-22m.onnx
+   - 2 fichiers en morceaux : timesfm-2.5-200m.onnx.part00 et .part01 ; t0-gamma.onnx.part00, .part01 et .part02
+   - SHA256SUMS-morceaux.txt (empreintes des morceaux et des deux fichiers recollés)
+   S'il manque quelque chose, dis à Justin lequel et arrête-toi.
+
+3. VÉRIFIER LES MORCEAUX, PUIS LES RECOLLER
+   cd DOSSIER
+   grep part SHA256SUMS-morceaux.txt | sha256sum -c -
+   Chaque ligne doit finir par « OK ». Sinon, le morceau est abîmé : demande à Justin de le renvoyer.
+   Puis recolle, dans l'ordre :
+   cat timesfm-2.5-200m.onnx.part* > timesfm-2.5-200m.onnx
+   cat t0-gamma.onnx.part* > t0-gamma.onnx
+   (publier.sh sait aussi recoller tout seul s'il ne trouve que les morceaux.)
+
+4. VÉRIFIER LES 9 EMPREINTES
+   Toujours dans DOSSIER, crée le fichier empreintes.txt avec ces 9 lignes, sans les espaces du début (deux espaces entre l'empreinte
+   et le nom), puis lance : sha256sum -c empreintes.txt
+   99e9f29c386b5b358a804654aef65a48373e62bdfa4a17eb0910d4e48c75d4f4  chronos-3-tiny.onnx
+   a2eadeebdd34050973fad89d6c89b2152304a6ae7ffe5cb0cb988a2d72fcf602  chronos-3-mini.onnx
+   a29a02caf39659fc49d4b02b01c1899b6c2e5689a66bdf190ce2fe29de40ef58  chronos-3-small.onnx
+   f41f2f209bf21a19e5280579f6a7925b9fe1a8f1cacf0486f6c1f6a36422d76c  chronos-2.onnx
+   d6f5010ced28f6c372f4cfdeee3a0529fa3712fae9c5c75bb4475aa91b0bd45b  chronos-bolt-small.onnx
+   71662b5b50dfd324180b9bece2c2c32ab98adf94753ae3f8c1d2434d99d578ba  timesfm-2.5-200m.onnx
+   40e77cba2d677b1851b55b6ba2327f1668f0da65700c56035afacb26ba84f7da  granite-ttm-r2.onnx
+   44bfe9232fd7b8e4ccb00caac969ce88a146ccd250f4b31807fa2d3b9217e4e5  toto-2.0-22m.onnx
+   aab848babef7f358a6377a958f474cfe01a14fbe27140c6b4a8a97b0ad4859c5  t0-gamma.onnx
+   Les 9 lignes doivent finir par « OK ». Un fichier en échec ne doit pas être publié : signale-le à Justin.
+   (publier.sh refait cette vérification lui-même avant chaque envoi, à partir de catalogue.json.)
+
+5. INSTALLER LE CLIENT HUGGING FACE
+   python3 -m pip install -U huggingface_hub
+   hf --help          (doit afficher l'aide ; sinon vérifier que ~/.local/bin est dans le PATH)
+   Il faut aussi : bash, python3, sha256sum (déjà présents sur la plupart des serveurs Linux).
+
+6. PUBLIER
+   Depuis la racine du dépôt forecast-onnx :
+   bash huggingface/publier.sh DOSSIER
+   - Le script lance « hf auth login ». Dis à Justin : « Tape ou colle ta clé Hugging Face maintenant, dans le
+     terminal. » Elle doit avoir le droit d'écrire sur le compte iba-technology. Ne regarde pas, ne recopie pas.
+   - Pour chaque modèle, le script vérifie l'empreinte, envoie le fichier .onnx, puis la fiche (README.md, LICENSE,
+     NOTICE, fidelite.json, TRAINING_DATA.md), puis rend le dépôt public.
+   - Il y a 3,3 Go à envoyer : cela peut prendre longtemps. Utilise screen ou tmux si la connexion au serveur peut
+     tomber.
+
+7. EN CAS D'ERREUR
+   - Coupure réseau ou envoi interrompu : relance exactement la même commande. Les modèles déjà publiés sont
+     sautés (ils sont notés dans huggingface/.etat/). --tout renvoie tout.
+   - « Empreinte différente » : le fichier est abîmé ; ne pas le publier ; demander à Justin de le renvoyer.
+   - « Fichier introuvable » : mauvais DOSSIER ou fichier manquant ; vérifier l'étape 2.
+   - Erreur 401 ou 403 de Hugging Face : la clé n'a pas le droit d'écrire, ou n'est pas celle du compte
+     iba-technology. Demande à Justin de se reconnecter avec une clé en écriture (il relance hf auth login).
+   - « hf repos settings » refusé : le dépôt est publié mais peut-être resté privé ; Justin le rend public sur la
+     page du dépôt (Settings) ou relance avec --tout pour ce modèle.
+   - Pour un seul modèle : bash huggingface/publier.sh DOSSIER chronos-3-mini
+
+8. VÉRIFIER À LA FIN
+   Les 9 pages doivent s'ouvrir sans être connecté, chacune avec son fichier .onnx et sa fiche :
+   https://huggingface.co/iba-technology/chronos-3-tiny-onnx
+   https://huggingface.co/iba-technology/chronos-3-mini-onnx
+   https://huggingface.co/iba-technology/chronos-3-small-onnx
+   https://huggingface.co/iba-technology/chronos-2-onnx
+   https://huggingface.co/iba-technology/chronos-bolt-small-onnx
+   https://huggingface.co/iba-technology/timesfm-2.5-200m-onnx
+   https://huggingface.co/iba-technology/granite-ttm-r2-onnx
+   https://huggingface.co/iba-technology/toto-2.0-22m-onnx
+   https://huggingface.co/iba-technology/t0-gamma-onnx
+   Sur chaque page, la fiche doit commencer par « Unofficial conversion » et nommer le modèle d'origine.
+   Donne à Justin la liste des 9 pages avec, pour chacune, « publié et public » ou ce qui a échoué.
+
+9. NE PAS FAIRE
+   - Ne pas modifier les fiches ni les fichiers .onnx.
+   - Ne pas supprimer ni écraser un dépôt existant sans l'accord de Justin.
+   - Ne pas publier un fichier dont l'empreinte ne correspond pas.
