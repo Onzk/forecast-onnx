@@ -1,0 +1,19 @@
+forecast-onnx
+Copyright 2026 Onzk
+
+Ce dépôt rassemble des conversions au format ONNX de modèles de prévision de séries temporelles publiés par
+d'autres. Le contenu propre au dépôt (scripts d'export, documentation, catalogue) est publié sous licence
+Apache 2.0 (fichier LICENSE).
+
+Chaque modèle converti reste soumis à la licence de son auteur d'origine. Cette licence, l'avis (NOTICE) du modèle
+et, s'il existe, l'inventaire de ses données d'entraînement sont joints dans le dossier modeles/<nom>/ et doivent
+accompagner toute redistribution du fichier ONNX.
+
+CONVERSIONS NON OFFICIELLES. Aucun des auteurs ou éditeurs d'origine (dont Amazon, Google, IBM, Datadog et The
+Forecasting Company) n'a produit, vérifié, approuvé ou soutenu ces conversions. Les noms des modèles et des
+entreprises sont des marques de leurs détenteurs respectifs ; ils ne sont cités que pour identifier l'origine de
+chaque modèle.
+
+Aucun poids n'a été réentraîné ni modifié en valeur : les conversions changent la forme du calcul (format, opérateurs
+équivalents, longueur de contexte fixée), et chacune est vérifiée contre le modèle d'origine avant publication.
+Les fichiers sont fournis « en l'état », sans garantie d'aucune sorte (licence Apache 2.0, sections 7 et 8).
