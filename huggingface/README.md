@@ -42,7 +42,7 @@ Les exemples de code des neuf fiches ont été exécutés sur les vrais fichiers
    ([documentation](https://huggingface.co/docs/huggingface_hub/guides/cli)).
 2. Depuis ce dossier : `powershell -ExecutionPolicy ByPass -File .\publier.ps1`.
    Le script demande la connexion (`hf auth login`, dans le navigateur ou par jeton collé), puis envoie les neuf
-   modèles l'un après l'autre (2,3 Go au total). Pour en envoyer seulement certains :
+   modèles l'un après l'autre (3,3 Go au total). Pour en envoyer seulement certains :
    `.\publier.ps1 -Modeles chronos-3-mini,granite-ttm-r2`.
 3. Relancer le script reprend sans tout retélécharger : un fichier déjà présent et de bonne empreinte est gardé.
 
