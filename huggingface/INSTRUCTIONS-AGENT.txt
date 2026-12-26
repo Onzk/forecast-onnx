@@ -18,20 +18,20 @@ RÈGLE ABSOLUE SUR LA CLÉ
 
 2. TROUVER LES FICHIERS
    Justin te dit dans quel dossier il a mis les fichiers reçus. Appelle-le DOSSIER dans la suite.
-   Il doit contenir :
-   - 7 fichiers entiers : chronos-3-tiny.onnx, chronos-3-mini.onnx, chronos-3-small.onnx, chronos-2.onnx,
-     chronos-bolt-small.onnx, granite-ttm-r2.onnx, toto-2.0-22m.onnx
-   - 2 fichiers en morceaux : timesfm-2.5-200m.onnx.part00 et .part01 ; t0-gamma.onnx.part00, .part01 et .part02
-   - SHA256SUMS-morceaux.txt (empreintes des morceaux et des deux fichiers recollés)
-   S'il manque quelque chose, dis à Justin lequel et arrête-toi.
+   Les 9 modèles arrivent découpés en morceaux de 90 Mo au plus (41 morceaux en tout), nommés
+   <modèle>.onnx.part00, <modèle>.onnx.part01, etc. Le plus petit modèle n'a qu'un morceau (part00).
+   Le dossier contient aussi SHA256SUMS-morceaux.txt : l'empreinte de chaque morceau, puis celle des 9 fichiers
+   recollés.
+   Il peut aussi arriver que Justin ait des fichiers .onnx entiers : dans ce cas, passe directement à l'étape 4.
+   S'il manque un morceau (voir l'étape 3), dis à Justin lequel et arrête-toi.
 
 3. VÉRIFIER LES MORCEAUX, PUIS LES RECOLLER
    cd DOSSIER
    grep part SHA256SUMS-morceaux.txt | sha256sum -c -
-   Chaque ligne doit finir par « OK ». Sinon, le morceau est abîmé : demande à Justin de le renvoyer.
-   Puis recolle, dans l'ordre :
-   cat timesfm-2.5-200m.onnx.part* > timesfm-2.5-200m.onnx
-   cat t0-gamma.onnx.part* > t0-gamma.onnx
+   Chaque ligne doit finir par « OK ». Une ligne « FAILED » ou « No such file » : le morceau est abîmé ou absent ;
+   demande à Justin de le renvoyer.
+   Puis recolle chaque modèle, morceaux dans l'ordre :
+   for p in *.onnx.part00; do f="${p%.part00}"; cat "$f".part* > "$f"; done
    (publier.sh sait aussi recoller tout seul s'il ne trouve que les morceaux.)
 
 4. VÉRIFIER LES 9 EMPREINTES
