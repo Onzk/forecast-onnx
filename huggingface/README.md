@@ -35,6 +35,19 @@ l'arbre du modèle d'origine.
 Les exemples de code des neuf fiches ont été exécutés sur les vrais fichiers ONNX (ONNX Runtime 1.32.0) le
 26 décembre 2026 : chacun rend la sortie de la forme annoncée.
 
+## Publier, sous Linux (par exemple sur un serveur)
+
+1. Installer le client `hf` : `pip install -U huggingface_hub`
+   ([documentation](https://huggingface.co/docs/huggingface_hub/guides/cli)).
+2. Placer les neuf fichiers `.onnx` dans un dossier, soit directement (`DOSSIER/chronos-3-mini.onnx`), soit un
+   sous-dossier par modèle (`DOSSIER/chronos-3-mini/chronos-3-mini.onnx`).
+3. Depuis la racine du dépôt : `bash huggingface/publier.sh DOSSIER`.
+   Le script demande la connexion (`hf auth login`), vérifie l'empreinte de chaque fichier contre `catalogue.json`,
+   envoie le fichier puis la fiche, et rend le dépôt public. Un fichier dont l'empreinte diffère n'est pas envoyé.
+   Pour quelques modèles seulement : `bash huggingface/publier.sh DOSSIER chronos-3-mini t0-gamma`.
+4. Relancer la même commande reprend aux modèles restants : chaque modèle publié est noté dans
+   `huggingface/.etat/` (non suivi par git). `--tout` renvoie aussi les modèles déjà publiés.
+
 ## Publier, sous Windows
 
 1. Installer le client `hf` :
